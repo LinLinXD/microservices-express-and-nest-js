@@ -1,0 +1,73 @@
+############################
+# Node
+############################
+node_modules/
+**/node_modules/
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+############################
+# Build / Dist
+############################
+dist/
+**/dist/
+
+build/
+**/build/
+
+coverage/
+**/coverage/
+
+############################
+# Environment variables
+############################
+.env
+.env.*
+!.env.example
+
+############################
+# Logs
+############################
+logs/
+*.log
+
+############################
+# OS files
+############################
+.DS_Store
+Thumbs.db
+
+############################
+# IDEs
+############################
+.vscode/
+.idea/
+*.swp
+*.swo
+
+############################
+# Docker
+############################
+docker-compose.override.yml
+
+############################
+# Testing
+############################
+jest.config.tsbuildinfo
+*.tsbuildinfo
+
+############################
+# Temporary files
+############################
+tmp/
+temp/
+.cache/
+
+############################
+# Prisma (si algún día vuelves 👀)
+############################
+prisma/dev.db
+prisma/*.db
