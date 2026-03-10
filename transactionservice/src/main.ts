@@ -1,22 +1,14 @@
 import { NestFactory } from '@nestjs/core';
 import { TransactionModule } from './transactions/transaction.module';
-import { MicroserviceOptions, Transport } from '@nestjs/microservices';
+import { MyConfigService } from './config/myConfig.service';
 
 async function bootstrap() {
-  const app = await NestFactory.createMicroservice<MicroserviceOptions>(
-    TransactionModule,
-    {
-      transport: Transport.RMQ,
-      options: {
-        urls: ['amqp://liang:LCAT2006@localhost:5672'],
-        queue: 'transaction_queue',
-        queueOptions: {
-          durable: true,
-        },
-      },
-    },
-  );
+  const app = await NestFactory.create(TransactionModule);
 
-  await app.listen();
+  const configService = app.get(MyConfigService);
+  const port = configService.envVariables().PORT;
+
+  await app.listen(port);
 }
+
 bootstrap();

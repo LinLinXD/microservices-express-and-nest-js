@@ -1,25 +1,30 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { ClientsModule, Transport } from '@nestjs/microservices';
+import { RabbitMQModule } from '@golevelup/nestjs-rabbitmq';
+import { ConfigModule } from '@nestjs/config';
+import { MyConfigService } from './config/myConfig.service';
+import { MyConfigModule } from './config/myConfig.module';
+import { TransactionProducer } from './producer/transaction.producer';
+import { TransactionController } from './controllers/transaction.controller';
 
 @Module({
   imports: [
-    ClientsModule.register([
-      {
-        name: 'TRANSACTION_SERVICE',
-        transport: Transport.RMQ,
-        options: {
-          urls: ['amqp://liang:LCAT2006@localhost:5672'],
-          queue: 'transaction_queue',
-          queueOptions: {
-            durable: true,
-          },
-        },
+    RabbitMQModule.forRootAsync({
+      useFactory: (myConfigModule: MyConfigService) => {
+        const rabbitmq_url = myConfigModule.envVariables().RABBITMQ_URL;
+
+        return {
+          uri: rabbitmq_url,
+        };
       },
-    ]),
+      imports: [MyConfigModule],
+      inject: [MyConfigService],
+    }),
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
   ],
-  controllers: [AppController],
-  providers: [AppService],
+  controllers: [TransactionController],
+  providers: [AppService, TransactionProducer],
 })
 export class AppModule {}

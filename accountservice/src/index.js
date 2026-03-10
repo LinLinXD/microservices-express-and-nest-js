@@ -3,6 +3,7 @@ import { ConfigService } from './config/config.service.js';
 import app from './app.js';
 import path from 'node:path'
 import { fileURLToPath } from 'node:url';
+import startConsumers from './rabbitmq/start-consumers.js';
 
 const bootstrap = async () => {
     const __filename = fileURLToPath(import.meta.url);
@@ -18,7 +19,10 @@ const bootstrap = async () => {
         console.log('App running in port ' + port)
     })
 
+
     await connect(mongodb_url)
+
+    await startConsumers(configService)
 
 
     const closeServer = () => {
